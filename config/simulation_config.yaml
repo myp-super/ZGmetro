@@ -1,0 +1,39 @@
+# config/simulation_config.yaml
+simulation:
+  # 人群行为模拟
+  crowd_behavior:
+    movement_speed: 1.2  # m/s
+    panic_multiplier: 0.7  # 紧急时速度降低
+    grouping_tendency: 0.3  # 人群聚集倾向
+    
+  # 应急场景配置
+  emergency_scenarios:
+    - name: "platform_fire"
+      trigger_node: "platform_a"
+      intensity: 0.8
+      duration: 300  # seconds
+      affected_nodes: ["platform_a", "escalator_1", "stairs_1"]
+      
+    - name: "escalator_failure" 
+      trigger_node: "escalator_1"
+      intensity: 0.6
+      duration: 180
+      affected_nodes: ["escalator_1", "hall_center"]
+      
+    - name: "mass_panic"
+      trigger_node: "hall_center"
+      intensity: 0.9
+      duration: 240
+      affected_nodes: ["hall_center", "exit_north", "exit_south"]
+      
+    - name: "medical_emergency"
+      trigger_node: "platform_b"
+      intensity: 0.4
+      duration: 120
+      affected_nodes: ["platform_b"]
+
+  # 测试模式
+  test_mode:
+    auto_trigger_emergency: true
+    emergency_interval: 120  # 每2分钟触发一次测试
+    random_emergencies: true

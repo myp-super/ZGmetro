@@ -1,0 +1,48 @@
+# 删除过时的version字段（新版Docker Compose已废弃，消除警告）
+services:
+  emergency-system:
+    build: .  # 基于本地Dockerfile构建（已改回官方L4T-PyTorch镜像）
+    # 优化GPU配置：适配L4T R36.4.3的CDI接口（替代旧的runtime: nvidia）
+   # deploy:
+   #   resources:
+   #     reservations:
+   #       devices:
+   #         - driver: nvidia
+   #           count: all
+   #           capabilities: [gpu, utility, video]
+    # 保留项目核心环境变量（NVIDIA显卡可见、X11显示）
+    environment:
+   #   - NVIDIA_VISIBLE_DEVICES=all
+      - DISPLAY=:0
+      - QT_X11_NO_MITSHM=1  # 新增：解决Jetson X11显示共享内存问题
+    # 保留项目卷挂载（配置、权重、源码、数据、X11显示）
+    volumes:
+      - ./config:/app/config
+      - ./weights:/app/weights
+      - ./src:/app/src
+      - ./data:/app/data
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    working_dir: /app  # 工作目录与Dockerfile一致
+    command: python src/main.py  # 项目启动命令
+    restart: unless-stopped  # 异常重启策略
+    ports:
+      - "5000:5000"  # Web界面端口映射
+    # 保留摄像头设备挂载（Jetson视频设备）
+   # devices:
+   #   - /dev/video0:/dev/video0
+      # 可选：若有多个摄像头，补充挂载其他视频设备
+      # - /dev/video1:/dev/video1
+      # - /dev/media0:/dev/media0
+
+  # 修正Redis镜像：使用Docker官方ARM64架构镜像（解决之前的拉取错误）
+  redis:
+    image: redis:latest  # 官方ARM64 Redis镜像，国内加速器可拉取
+    ports:
+      - "6379:6379"  # Redis端口映射
+    volumes:
+      - redis_data:/data  # Redis数据持久化卷
+    restart: unless-stopped  # 新增：Redis异常重启策略
+
+# 保留Redis数据卷（持久化存储）
+volumes:
+  redis_data:

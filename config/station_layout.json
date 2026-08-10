@@ -1,0 +1,50 @@
+{
+  "name": "实验室模拟地铁站",
+  "levels": [
+    {
+      "level": -1,
+      "name": "站台层",
+      "nodes": [
+        {"id": "platform_a", "type": "platform", "capacity": 200, "location": [0, 0, -1]},
+        {"id": "platform_b", "type": "platform", "capacity": 180, "location": [0, 30, -1]},
+        {"id": "escalator_1", "type": "escalator", "capacity": 50, "location": [15, 5, -1]},
+        {"id": "escalator_2", "type": "escalator", "capacity": 50, "location": [15, 25, -1]},
+        {"id": "stairs_1", "type": "stairs", "capacity": 30, "location": [20, 15, -1]},
+        {"id": "emergency_exit_1", "type": "emergency_exit", "capacity": 60, "location": [5, 15, -1]}
+      ],
+      "edges": [
+        {"from": "platform_a", "to": "escalator_1", "distance": 15.5, "capacity": 40},
+        {"from": "platform_b", "to": "escalator_2", "distance": 12.0, "capacity": 35},
+        {"from": "platform_a", "to": "stairs_1", "distance": 20.0, "capacity": 25},
+        {"from": "platform_b", "to": "stairs_1", "distance": 18.0, "capacity": 25},
+        {"from": "platform_a", "to": "emergency_exit_1", "distance": 8.0, "capacity": 20},
+        {"from": "platform_b", "to": "emergency_exit_1", "distance": 10.0, "capacity": 20}
+      ]
+    },
+    {
+      "level": 0,
+      "name": "大厅层", 
+      "nodes": [
+        {"id": "hall_center", "type": "hall", "capacity": 300, "location": [30, 10, 0]},
+        {"id": "ticket_hall", "type": "hall", "capacity": 150, "location": [35, 5, 0]},
+        {"id": "exit_north", "type": "exit", "capacity": 100, "location": [45, 15, 0]},
+        {"id": "exit_south", "type": "exit", "capacity": 80, "location": [45, 5, 0]},
+        {"id": "exit_emergency", "type": "emergency_exit", "capacity": 60, "location": [20, 20, 0]}
+      ],
+      "edges": [
+        {"from": "escalator_1", "to": "hall_center", "distance": 12.0, "capacity": 25},
+        {"from": "escalator_2", "to": "hall_center", "distance": 15.0, "capacity": 25},
+        {"from": "stairs_1", "to": "hall_center", "distance": 10.0, "capacity": 20},
+        {"from": "hall_center", "to": "exit_north", "distance": 8.2, "capacity": 30},
+        {"from": "hall_center", "to": "exit_south", "distance": 10.5, "capacity": 25},
+        {"from": "hall_center", "to": "exit_emergency", "distance": 15.0, "capacity": 20}
+      ]
+    }
+  ],
+  "emergency_thresholds": {
+    "low_congestion": 0.3,
+    "medium_congestion": 0.6,
+    "high_congestion": 0.8,
+    "critical_congestion": 0.9
+  }
+}

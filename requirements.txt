@@ -1,0 +1,13 @@
+# requirements.txt
+ultralytics==8.0.196
+torch==1.12.0
+torchvision==0.13.0
+opencv-python==4.8.1.78
+redis==5.0.1
+pyyaml==6.0.1
+networkx==3.1
+numpy==1.24.3
+flask==2.3.3
+flask-socketio==5.3.6
+eventlet==0.33.3
+matplotlib==3.7.2

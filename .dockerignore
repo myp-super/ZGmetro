@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+.dockerignore
+
+# 原始未合并文件夹
+project_emergency/
+project_guidance/
+
+# 文档与运行数据不进入镜像
+docs/
+data/simulation_logs/
+runs/
+
+.vscode/
+.idea/
+.DS_Store

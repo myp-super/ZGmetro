@@ -1,0 +1,17 @@
+# 统一换行符：源码与脚本在仓库内保持 LF
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+Dockerfile text eol=lf
+Makefile text eol=lf
+
+# 模型权重按二进制处理
+weights/*.pt binary
+*.bin binary
+*.jpg binary
+*.jpeg binary
+*.png binary

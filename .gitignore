@@ -1,0 +1,36 @@
+# ========== Python ==========
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ========== 原始未合并文件夹（已合并至仓库根目录，保留在本地作备份） ==========
+/project_emergency/
+/project_guidance/
+
+# ========== 运行数据与日志 ==========
+data/simulation_logs/*.log
+data/simulation_logs/*.json
+!data/simulation_logs/.gitkeep
+
+# ========== YOLO 训练产物 ==========
+runs/
+datasets/
+
+# ========== IDE / 系统 ==========
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========== Docker ==========
+docker-compose.override.yml

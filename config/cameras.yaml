@@ -1,0 +1,33 @@
+# config/cameras.yaml
+model:
+  confidence_threshold: 0.7
+  iou_threshold: 0.5
+  classes: [0]  # person class
+
+simulation:
+  enabled: true
+  total_people: 200
+  update_interval: 2.0  # seconds
+  people_fluctuation: 0.2  # 20% fluctuation
+
+cameras:
+  entrance_north:
+    id: "entrance_north"
+    type: "simulation"
+    location: [10.2, 5.1, 0]
+    area_sqm: 25.0
+    base_traffic: 15
+    
+  platform_center:
+    id: "platform_center" 
+    type: "simulation"
+    location: [45.6, 12.3, -1]
+    area_sqm: 120.0
+    base_traffic: 40
+    
+  escalator_area:
+    id: "escalator_area"
+    type: "simulation" 
+    location: [25.8, 8.7, -1]
+    area_sqm: 35.0
+    base_traffic: 25
